@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="discover">
+        <div class="slider">
+            {% for movie in movie_now_playing %}
+            <div class="slide active">
+                <img src="{{ base_url_image ~ 'w1280' ~ movie['backdrop_path'] }}">
+
+                <div class="overlay">
+                    <h2>{{ movie['title'] }}</h2>
+                    <p>{{ movie['overview'] }}</p>
+                    <a></a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="now-playing">
+        <div class="header">
+            <h1>Now Playing</h1>
+        </div>
+
+        <div class="movie-cards">
+            {% for movie in movie_now_playing %}
+            <div class="card">
+                <img src="{{ base_url_image ~ 'w154' ~ movie['poster_path'] }}">
+
+                <div class="card-overlay">
+                    <h3>{{ movie['title'] }}</h3>
+                    <p>{{ movie['overview'] }} .....</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
