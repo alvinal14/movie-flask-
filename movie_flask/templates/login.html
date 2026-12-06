@@ -1,1 +1,35 @@
 {% extends 'base.html' %}
+
+{% block title%}Log In Account{% endblock %}
+
+{% block mainClass %}login-page{% endblock %}
+
+{% block content %}
+    <section class="login-container">
+        <header class="login-header">
+            <h1>Log In Your Account</h1>
+            <p>please submit your credential here</p>
+        </header>
+
+        <form class="login-form" action="/login" method="POST">
+            {% for flash in get_flashed_messages() %}
+            <p class="login-error">{{ flash }}</p>
+            {% endfor %}
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="username" id="username" name="username" placeholder="input your username" autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="input your password" autocomplete="password" required>
+            </div>
+
+            <button type="submit" class="login-button">Sign In</button>
+        </form>
+
+        <footer class="login-footer">
+            <p>Don't have an account? <a href="{{ url_for('register.register') }}">Sign Up</a></p>
+        </footer>
+    </section>
+{% endblock %}

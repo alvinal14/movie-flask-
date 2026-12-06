@@ -10,11 +10,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="header">
+    <header class="header {% block headerClass %}{% endblock %}">
         {% include "components/navbar.html" %}
     </header>
 
-    <main>
+    <main class="{% block mainClass %}{% endblock %}">
         {% block content %}{% endblock %}
     </main>
 
